@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanye West - Unreleased Albums</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --bg-card: #141414;
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --text: #f5f5f5;
+  --text-muted: #999;
+  --font-body: 'Montserrat', 'Arial', sans-serif;
+  --font-display: 'Playfair Display', 'Georgia', serif;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.7;
+}
+header {
+  background: rgba(10,10,10,0.97);
+  border-bottom: 1px solid rgba(212,175,55,0.2);
+  padding: 20px 40px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+}
+header a {
+  color: var(--gold);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+}
+header a:hover { opacity: 1; }
+header h1 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+}
+.hero {
+  text-align: center;
+  padding: 80px 20px 60px;
+  background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 70%);
+}
+.hero h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  margin-bottom: 16px;
+}
+.hero p {
+  color: var(--text-muted);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+.albums-grid {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 20px 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 60px;
+}
+.album-card {
+  background: var(--bg-card);
+  border: 1px dashed #444;
+  border-radius: 4px;
+  padding: 36px 40px;
+  position: relative;
+  transition: border-color 0.3s;
+}
+.album-card:hover {
+  border-color: #666;
+}
+.album-card .unreleased-tag {
+  position: absolute;
+  top: -12px;
+  left: 30px;
+  background: var(--bg);
+  padding: 2px 12px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #888;
+  border: 1px dashed #666;
+  border-radius: 2px;
+}
+.album-card .year-badge {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 700;
+  color: #333;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.album-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+.album-card .section-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.6;
+  margin-bottom: 8px;
+  margin-top: 24px;
+}
+.album-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+.album-card ul {
+  list-style: none;
+  margin-top: 4px;
+}
+.album-card ul li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding: 5px 0;
+  border-bottom: 1px solid #222;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.album-card ul li::before {
+  content: '—';
+  color: #555;
+  flex-shrink: 0;
+}
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #333, transparent);
+  margin: 0 auto;
+  max-width: 200px;
+}
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid rgba(212,175,55,0.15);
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+footer a {
+  color: var(--gold);
+  text-decoration: none;
+  opacity: 0.7;
+}
+footer a:hover { opacity: 1; }
+@media (max-width: 600px) {
+  .album-card { padding: 28px 20px; }
+  .album-card h3 { font-size: 1.4rem; }
+  header { padding: 16px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">← Timeline</a>
+  <h1>Unreleased Albums</h1>
+</header>
+
+<div class="hero">
+  <h2>The Vaults of Ye</h2>
+  <p>カニエ・ウェストの膨大なキャリアには、正式にリリースされることなく幻となったアルバムが数多く存在する。それぞれの作品には、彼の創作の苦悩と進化の記録が刻まれている。</p>
+</div>
+
+<div class="albums-grid">
+
+  <!-- Good Ass Job -->
+  <div class="album-card" id="good-ass-job">
+    <span class="unreleased-tag">Unreleased</span>
+    <div class="year-badge">2009</div>
+    <h3>Good Ass Job</h3>
+
+    <div class="section-title">概要</div>
+    <p>「The College Dropout」「Late Registration」「Graduation」で構成されるCollegeトリロジーのエピローグとして制作が進んでいたアルバム。大学・学歴をテーマにした物語の完結編になるはずだった。</p>
+
+    <div class="section-title">制作経緯</div>
+    <p>Graduationのリリース後（2007年）から制作が本格化。しかし2007年11月10日、母Donda Westが美容整形手術の合併症により急逝。カニエは深刻な喪失感と鬱状態に陥り、Good Ass Jobの制作を中断した。その後、感情を昇華させる形でより壮大な作品「My Beautiful Dark Twisted Fantasy」（2010）が誕生した。</p>
+
+    <div class="section-title">既知の楽曲</div>
+    <ul>
+      <li>「Mama's Boyfriend」（後にMBDTFのセッションでも再録）</li>
+      <li>「See Me Now」（Beyoncé, Charlie Wilson参加バージョンが存在）</li>
+      <li>「Way Too Cold（Theraflu）」（後にGOOD Musicシングルとして2012年にリリース）</li>
+    </ul>
+
+    <div class="section-title">現在の状況</div>
+    <p>正式リリースの予定なし。一部の楽曲は後のアルバムや別名義でリリースされたが、アルバムとしてはお蔵入りとなった。</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- So Help Me God -->
+  <div class="album-card" id="so-help-me-god">
+    <span class="unreleased-tag">Unreleased</span>
+    <div class="year-badge">2015</div>
+    <h3>So Help Me God</h3>
+
+    <div class="section-title">概要</div>
+    <p>Yeezus（2013）の次作として2014〜2015年にかけて制作が進んだアルバム。ポップ寄りの「クックアウト・ミュージック」と評され、家族や信仰をテーマにした内省的な作品になるはずだった。</p>
+
+    <div class="section-title">リリース済みシングル（本アルバム由来）</div>
+    <ul>
+      <li>「Only One」（2015年1月）- Paul McCartney参加、亡き母Dondaの視点で書かれた曲</li>
+      <li>「FourFiveSeconds」（2015年2月）- Rihanna, Paul McCartney参加</li>
+      <li>「All Day」（2015年2月）- Paul McCartney参加、GRAMMYsで初披露</li>
+      <li>「Wolves」（2015年）- Sia, Vic Mensa参加</li>
+    </ul>
+
+    <div class="section-title">コラボレーター</div>
+    <p>Paul McCartney、Rihanna、Sia、Vic Mensaなど幅広いアーティストとのコラボが確認されており、ジャンルを超えた実験的なポップ路線が予想されていた。</p>
+
+    <div class="section-title">現在の状況</div>
+    <p>アルバムとしては未発売。2016年にプロジェクトは「The Life of Pablo」へと方向転換し、一部楽曲はそちらに収録または再録された。</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Cruel Winter -->
+  <div class="album-card" id="cruel-winter">
+    <span class="unreleased-tag">Unreleased</span>
+    <div class="year-badge">2016</div>
+    <h3>Cruel Winter</h3>
+
+    <div class="section-title">概要</div>
+    <p>2012年のGOOD Musicコンピレーション「Cruel Summer」の続編として計画されたアルバム。カニエ・ウェストを筆頭にGOOD Musicのアーティスト全員が参加するレーベルコンピの形式を想定していた。</p>
+
+    <div class="section-title">告知の歴史</div>
+    <ul>
+      <li>2013年：最初のリリース予告</li>
+      <li>2015年：Travis ScottがGOOD MusicサインとともにCruel Winterへの参加を示唆</li>
+      <li>2016年：カニエがThe Life of Pablo制作中に再度言及するも発売されず</li>
+    </ul>
+
+    <div class="section-title">参加予定アーティスト</div>
+    <p>Big Sean、Pusha T、Kid Cudi、Travis Scott、2 ChainzなどGOOD Musicのロスター全員の参加が予想されていた。</p>
+
+    <div class="section-title">現在の状況</div>
+    <p>正式なリリースはなく、公式にキャンセルも発表されていない。カニエのGOOD Music体制の変化とともに自然消滅した形になっている。</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Yandhi -->
+  <div class="album-card" id="yandhi">
+    <span class="unreleased-tag">Unreleased</span>
+    <div class="year-badge">2018</div>
+    <h3>Yandhi</h3>
+
+    <div class="section-title">概要</div>
+    <p>Yeezusの精神的続編として位置づけられた幻のアルバム。タイトルは「Kanye」と「Gandhi（ガンジー）」を合わせた造語。カバーアートはYeezusのコンセプトを彷彿とさせるミニマルなデザインだった。</p>
+
+    <div class="section-title">告知と延期の経緯</div>
+    <ul>
+      <li>2018年9月17日：Twitter/Xでアルバム名と9月29日リリースを予告</li>
+      <li>2018年9月29日：SNLに出演し舞台裏でトランプ支持を表明。物議を醸し発売当日に無期限延期を発表</li>
+      <li>2018年10〜11月：インド・ムンバイに移動し現地でレコーディングを試みる</li>
+      <li>2018年11月：ワイオミング州に戻り作業継続するも発売されず</li>
+      <li>2019年：Jesus Is Kingの制作へとシフト。Yandhiの素材の一部が転用された可能性あり</li>
+    </ul>
+
+    <div class="section-title">既知の参加アーティスト（リーク・証言より）</div>
+    <ul>
+      <li>Lil Baby、Gunna（ラッパー勢）</li>
+      <li>6lack（R&amp;Bシンガー）</li>
+      <li>Baby Keem（後のGOOD Music契約アーティスト）</li>
+      <li>その他多数が参加していたとされるが詳細は未確認</li>
+    </ul>
+
+    <div class="section-title">リークの状況</div>
+    <p>複数のセッション音源がネット上に流出しており、ファンの間では「Yandhiリーク」として広く共有されている。ただし公式リリースは一切存在しない。</p>
+
+    <div class="section-title">現在の状況</div>
+    <p>正式リリースなし。カニエ自身は2019年以降Yandhiについてほぼ言及しなくなっており、事実上のお蔵入りと見られている。</p>
+  </div>
+
+</div>
+
+<footer>
+  <p><a href="index.html">← Kanye West Timeline に戻る</a></p>
+  <p style="margin-top:12px">情報は公開されているインタビュー・報道・ファンwikiを基にまとめたものです。</p>
+</footer>
+
+</body>
+</html>

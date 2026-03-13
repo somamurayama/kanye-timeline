@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kanye West - A Timeline</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0a0a0a;
+  --bg-secondary: #1a1a1a;
+  --gold: #d4af37;
+  --gold-light: #f0d060;
+  --text: #f5f5f5;
+  --text-muted: #999999;
+  --font-body: 'Montserrat', 'Arial', sans-serif;
+  --font-display: 'Playfair Display', 'Georgia', serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(ellipse at center, #1a1a1a 0%, #0a0a0a 70%);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 8rem);
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-align: center;
+  text-transform: uppercase;
+  line-height: 1.1;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 3vw, 1.8rem);
+  font-weight: 300;
+  letter-spacing: 0.5em;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  text-transform: uppercase;
+}
+
+.scroll-down {
+  position: absolute;
+  bottom: 40px;
+  cursor: pointer;
+  animation: bounce 2s infinite;
+  color: var(--gold);
+  font-size: 1.5rem;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+.scroll-down::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+  margin: 0 auto;
+}
+
+@keyframes bounce {
+  0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+  40% { transform: translateY(10px); }
+  60% { transform: translateY(5px); }
+}
+
+/* ===== FILTER BAR ===== */
+.filter-bar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  padding: 16px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.filter-btn:hover {
+  background: rgba(212, 175, 55, 0.15);
+  color: var(--gold-light);
+}
+
+.filter-btn.active {
+  background: var(--gold);
+  color: var(--bg);
+}
+
+/* ===== TIMELINE SECTION ===== */
+.timeline-section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 60px 20px 80px;
+  position: relative;
+}
+
+/* Central vertical line */
+.timeline-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-1px);
+  width: 2px;
+  background: linear-gradient(to bottom, transparent, var(--gold) 5%, var(--gold) 95%, transparent);
+}
+
+/* ===== TIMELINE ITEMS ===== */
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+  opacity: 0;
+  transition: all 0.6s ease;
+}
+
+.timeline-item.left {
+  left: 0;
+  text-align: right;
+  transform: translateX(-30px);
+}
+
+.timeline-item.right {
+  left: 50%;
+  text-align: left;
+  transform: translateX(30px);
+}
+
+.timeline-item.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Timeline dot */
+.timeline-dot {
+  position: absolute;
+  top: 28px;
+  width: 16px;
+  height: 16px;
+  background: var(--gold);
+  border-radius: 50%;
+  border: 3px solid var(--bg);
+  z-index: 10;
+  transition: box-shadow 0.3s ease;
+}
+
+.timeline-item.left .timeline-dot {
+  right: -8px;
+}
+
+.timeline-item.right .timeline-dot {
+  left: -8px;
+}
+
+.timeline-item:hover .timeline-dot {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.8);
+}
+
+/* Timeline card */
+.timeline-card {
+  background: var(--bg-secondary);
+  padding: 24px;
+  border-radius: 4px;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item.left .timeline-card {
+  border-right: 3px solid var(--gold);
+}
+
+.timeline-item.right .timeline-card {
+  border-left: 3px solid var(--gold);
+}
+
+.timeline-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.timeline-card .year {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.timeline-card h3 {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.timeline-card p {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.category-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid var(--gold);
+  border-radius: 2px;
+  color: var(--gold);
+}
+
+/* Category icons via ::before */
+.timeline-card[data-icon="album"] h3::before {
+  content: '\01F3B5 ';
+}
+
+.timeline-card[data-icon="tour"] h3::before {
+  content: '\01F3A4 ';
+}
+
+.timeline-card[data-icon="life"] h3::before {
+  content: '\002B50 ';
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 60px 20px;
+  border-top: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.footer p {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  color: var(--gold);
+  letter-spacing: 0.05em;
+  font-style: italic;
+}
+
+/* ===== APPLE MUSIC BUTTON ===== */
+.apple-music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 5px 14px;
+  background: rgba(250, 50, 90, 0.1);
+  border: 1px solid rgba(250, 50, 90, 0.4);
+  border-radius: 20px;
+  color: #fa3259;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-decoration: none;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background 0.2s, border-color 0.2s;
+}
+.apple-music-btn:hover {
+  background: rgba(250, 50, 90, 0.25);
+  border-color: rgba(250, 50, 90, 0.7);
+}
+.apple-music-btn::before {
+  content: '\266B ';
+}
+
+/* ===== UNRELEASED ITEMS ===== */
+.timeline-item[data-category="unreleased"] .timeline-card {
+  border-color: #555 !important;
+  opacity: 0.82;
+}
+.timeline-item[data-category="unreleased"] .timeline-dot {
+  background: #555;
+}
+.timeline-item[data-category="unreleased"]:hover .timeline-dot {
+  box-shadow: 0 0 16px rgba(140, 140, 140, 0.5);
+}
+.timeline-card[data-icon="unreleased"] h3 {
+  color: var(--text-muted);
+}
+.unreleased-badge {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px dashed #888;
+  border-radius: 2px;
+  color: #888;
+}
+.unreleased-link {
+  display: inline-block;
+  margin-top: 8px;
+  margin-left: 8px;
+  font-size: 0.72rem;
+  color: var(--gold);
+  text-decoration: underline;
+  opacity: 0.7;
+}
+.unreleased-link:hover {
+  opacity: 1;
+}
+
+.date-detail {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .timeline-section::before {
+    left: 20px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding: 15px 20px 15px 50px;
+    text-align: left !important;
+  }
+
+  .timeline-item.left,
+  .timeline-item.right {
+    left: 0;
+    transform: translateX(-30px);
+  }
+
+  .timeline-item.visible {
+    transform: translateX(0);
+  }
+
+  .timeline-item.left .timeline-dot,
+  .timeline-item.right .timeline-dot {
+    left: 12px;
+    right: auto;
+  }
+
+  .timeline-item.left .timeline-card,
+  .timeline-item.right .timeline-card {
+    border-right: none;
+    border-left: 3px solid var(--gold);
+  }
+
+  .filter-bar {
+    gap: 8px;
+    padding: 12px 10px;
+  }
+
+  .filter-btn {
+    font-size: 0.75rem;
+    padding: 6px 14px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="hero-title">Kanye West</h1>
+  <p class="hero-subtitle">A Timeline</p>
+  <button class="scroll-down" id="scrollDown" aria-label="Scroll down"></button>
+</section>
+
+<!-- FILTER BAR -->
+<nav class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-filter="all">All</button>
+  <button class="filter-btn" data-filter="album">Albums</button>
+  <button class="filter-btn" data-filter="tour">Tours</button>
+  <button class="filter-btn" data-filter="life">Life Events</button>
+  <button class="filter-btn" data-filter="unreleased">Unreleased</button>
+</nav>
+
+<!-- TIMELINE -->
+<section class="timeline-section" id="timeline">
+
+  <!-- 1: 1977 - Born -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">1977</span>
+      <span class="date-detail">June 8</span>
+      <h3>Born in Atlanta, Georgia</h3>
+      <p>カニエ・オマリ・ウェストがジョージア州アトランタで誕生。父レイ・ウェストはアトランタ・ジャーナル・コンスティテューション紙の初の黒人フォトジャーナリストの一人で、元ブラックパンサー党員。母ドンダ・ウェストはクラーク・アトランタ大学の英語教授だった。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 2: 1980 - Parents Divorce -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">1980</span>
+      <h3>Parents Divorce, Moves to Chicago</h3>
+      <p>カニエが3歳の時に両親が離婚し、母ドンダとともにイリノイ州シカゴに移住。シカゴのサウスショア地区で育ち、のちにオークローン郊外のポラリス・スクールに通った。この移住がシカゴとの深い結びつきの始まりとなった。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 3: 1987 - Nanjing -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">1987</span>
+      <h3>Moves to Nanjing, China with Mother</h3>
+      <p>10歳の時、フルブライト奨学生として南京大学で教鞭を執る母に同行し、中国・南京に約1年間滞在。カニエは驚くほど早く中国語を習得し、現地のクラスメートとも打ち解けた。この経験が彼の国際的な視野を広げた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 4: 1996 - Beat Machine -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">1996</span>
+      <h3>First Beat Machine &amp; Early Production</h3>
+      <p>母からASR-X（ビート制作マシン）を買ってもらい、本格的にビート制作を開始。7歳の頃からラップを始めており、子供の頃からタレントショーで優勝するなど芸術的才能を見せていたが、この時期に音楽制作が本格化した。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 5: 1997 - Chicago State -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">1997</span>
+      <span class="date-detail">September</span>
+      <h3>Enrolls at Chicago State University</h3>
+      <p>母ドンダが学部長を務めるシカゴ州立大学に入学。美術の奨学金を得て入学したが、音楽制作に没頭するあまり学業との両立が困難になり、最終的に20歳で中退して音楽キャリアに専念する決断を下した。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 6: 2000 - Roc-A-Fella -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2000</span>
+      <h3>Begins Producing for Roc-A-Fella Records</h3>
+      <p>ロッカフェラ・レコードのインハウス・プロデューサーとして活動を開始。ジェイ・Zをはじめ、ビーニー・シーゲル、フリーウェイなどレーベル所属アーティストの楽曲を手がけるようになった。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 7: 2001 - The Blueprint -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2001</span>
+      <span class="date-detail">September 11</span>
+      <h3>The Blueprint — Jay-Z Landmark Album</h3>
+      <p>カニエがプロデュースに大きく貢献したジェイ・Zのアルバム『The Blueprint』がリリース。ローリング・ストーン誌が史上最高のヒップホップ・アルバムの一つに選出。カニエはジェイ・Zのキャリア復活の立役者として高く評価された。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 8: 2002 - Car Accident -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2002</span>
+      <span class="date-detail">October 23</span>
+      <h3>Near-Fatal Car Accident</h3>
+      <p>深夜3時頃、ビーニー・シーゲルらの楽曲制作後に居眠り運転でレクサスを大破させる重大事故に遭う。顎が3箇所で粉砕骨折し、緊急手術で金属プレートを挿入、1ヶ月以上口をワイヤーで固定された。この経験がデビュー曲「Through the Wire」の創作に繋がった。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 9: 2004 - The College Dropout -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2004</span>
+      <h3>The College Dropout</h3>
+      <p>1stアルバムリリース。グラミー賞 最優秀ラップアルバム受賞。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 10: 2004 - GOOD Music -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2004</span>
+      <h3>GOOD Music Label Founded</h3>
+      <p>ソニーBMGとの提携でレコードレーベル兼制作会社「GOOD Music」（Getting Out Our Dreams）を設立。のちにジョン・レジェンド、ビッグ・ショーン、プシャ・Tなど多くのアーティストが所属することになる。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 11: 2005 - Late Registration -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2005</span>
+      <h3>Late Registration</h3>
+      <p>2ndアルバムリリース。ハリケーン・カトリーナ支援番組で「George Bush doesn't care about Black people」発言。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 12: 2005 - George Bush -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2005</span>
+      <span class="date-detail">September 2</span>
+      <h3>"George Bush Doesn't Care About Black People"</h3>
+      <p>ハリケーン・カトリーナ被災者支援のNBC生放送で、台本から逸脱して「ジョージ・ブッシュは黒人のことを気にかけていない」と発言し全米に衝撃を与えた。ブッシュ大統領は後にこれを「大統領在任中最も不快な瞬間の一つ」と述べた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 13: 2005 - Touch the Sky Tour -->
+  <div class="timeline-item left" data-category="tour">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="tour">
+      <span class="year">2005</span>
+      <h3>Touch the Sky Tour</h3>
+      <p>初の大規模ソロツアーを敢行。</p>
+      <span class="category-badge">Tour</span>
+    </div>
+  </div>
+
+  <!-- 14: 2007 - Death of Donda West -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2007</span>
+      <span class="date-detail">November 10</span>
+      <h3>Death of Donda West</h3>
+      <p>母Donda Westが美容整形手術の合併症により逝去。カニエの音楽と人生に深い影響を与える。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 15: 2007 - Graduation -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2007</span>
+      <h3>Graduation</h3>
+      <p>3rdアルバムリリース。50 Centとの売上対決で勝利。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 16: 2008 - 808s -->
+  <div class="timeline-item right" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2008</span>
+      <h3>808s &amp; Heartbreak</h3>
+      <p>4thアルバムリリース。母Donda Westの急逝を受けた作品。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 17: 2008 - Amber Rose -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2008</span>
+      <h3>Begins Relationship with Amber Rose</h3>
+      <p>モデルのアンバー・ローズとの交際を開始。2000年代初頭から知人で、ヤング・ジージーのMVで共演したことがきっかけ。2年間の交際の間、多くの公の場に一緒に登場した。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 18: 2008 - Glow in the Dark Tour -->
+  <div class="timeline-item right" data-category="tour">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="tour">
+      <span class="year">2008</span>
+      <h3>Glow in the Dark Tour</h3>
+      <p>宇宙をテーマにした革新的なステージ演出のワールドツアー。</p>
+      <span class="category-badge">Tour</span>
+    </div>
+  </div>
+
+  <!-- 19: 2009 - VMAs -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2009</span>
+      <span class="date-detail">September 13</span>
+      <h3>MTV VMAs Taylor Swift Incident</h3>
+      <p>MTVビデオ・ミュージック・アワードでテイラー・スウィフトの受賞スピーチ中にステージに乱入し「ビヨンセのビデオが史上最高だ」と発言。バラク・オバマ大統領が「ジャッカス」と呼び、世界的な非難を浴びた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 20: 2009 - Good Ass Job (Unreleased) -->
+  <div class="timeline-item right" data-category="unreleased">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="unreleased">
+      <span class="year">2009</span>
+      <h3>Good Ass Job</h3>
+      <p>Graduationの続編として制作。母Donda Westの急逝を受け制作を中断し、後にMy Beautiful Dark Twisted Fantasy（2010）へと昇華した幻の作品。</p>
+      <span class="unreleased-badge">Unreleased</span>
+      <a href="unreleased.html#good-ass-job" class="unreleased-link">詳細を見る</a>
+    </div>
+  </div>
+
+  <!-- 21: 2010 - MBDTF -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2010</span>
+      <h3>My Beautiful Dark Twisted Fantasy</h3>
+      <p>5thアルバムリリース。批評家から最高評価を獲得し、最高傑作との呼び声高い。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 22: 2011 - Watch the Throne -->
+  <div class="timeline-item right" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2011</span>
+      <h3>Watch the Throne</h3>
+      <p>Jay-Zとのコラボアルバムリリース。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 23: 2011 - Watch the Throne Tour -->
+  <div class="timeline-item left" data-category="tour">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="tour">
+      <span class="year">2011</span>
+      <h3>Watch the Throne Tour</h3>
+      <p>Jay-Zとの共同ワールドツアーを開催。</p>
+      <span class="category-badge">Tour</span>
+    </div>
+  </div>
+
+  <!-- 24: 2012 - Kim Relationship -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2012</span>
+      <span class="date-detail">April</span>
+      <h3>Begins Relationship with Kim Kardashian</h3>
+      <p>リアリティTVスターのキム・カーダシアンとの交際が公になる。二人は2000年代初頭から知人だったが、この時期に恋愛関係へと発展。楽曲「Cold」でキムへの想いを初めて公にした。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 25: 2013 - Yeezus -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2013</span>
+      <h3>Yeezus</h3>
+      <p>6thアルバムリリース。実験的・インダストリアルサウンドで音楽界に衝撃。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 26: 2013 - North West Born -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2013</span>
+      <span class="date-detail">June 15</span>
+      <h3>Birth of Daughter North West</h3>
+      <p>カニエとキム・カーダシアンの長女ノース・ウェストが誕生。「Nori」の愛称で呼ばれ、誕生直後から世界中のメディアの注目を集めた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 27: 2013 - Yeezus Tour -->
+  <div class="timeline-item left" data-category="tour">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="tour">
+      <span class="year">2013</span>
+      <h3>Yeezus Tour</h3>
+      <p>マスク姿での演出など、前衛的なステージデザインで話題に。</p>
+      <span class="category-badge">Tour</span>
+    </div>
+  </div>
+
+  <!-- 28: 2013 - Proposes to Kim -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2013</span>
+      <span class="date-detail">October 21</span>
+      <h3>Proposes to Kim Kardashian at AT&amp;T Park</h3>
+      <p>キムの33歳の誕生日にサンフランシスコのAT&amp;Tパークを貸し切りプロポーズ。50人編成のオーケストラが演奏する中、スコアボードに「PLEEEASE MARRY MEEE!!!」と表示し、15カラットのダイヤモンドリングを贈った。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 29: 2013 - Adidas Partnership -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2013</span>
+      <span class="date-detail">December 3</span>
+      <h3>Adidas Partnership Announced</h3>
+      <p>ナイキとのロイヤリティ交渉決裂後、アディダスとの新たなスニーカーコラボレーション契約を正式発表。この契約は後に10億ドル以上の価値を持つ巨大なパートナーシップへと成長し、スニーカー業界を根本的に変えることになる。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 30: 2014 - Marriage -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2014</span>
+      <span class="date-detail">May 24</span>
+      <h3>Marriage to Kim Kardashian in Florence</h3>
+      <p>イタリア・フィレンツェのベルヴェデーレ要塞でキム・カーダシアンと盛大な結婚式を挙行。前夜にはヴェルサイユ宮殿でリハーサルディナーが行われ、アンドレア・ボチェッリが式で歌った。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 31: 2015 - Yeezy Boost 750 -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2015</span>
+      <span class="date-detail">February 12</span>
+      <h3>Yeezy Boost 750 Launch — First Adidas Yeezy</h3>
+      <p>アディダスとのコラボ第1弾スニーカー「Yeezy Boost 750」が発売。即座に完売し、二次市場で数倍のプレミアム価格がついた。同年Yeezy Boost 350が「シュー・オブ・ザ・イヤー」に選ばれ、タイム誌の最も影響力のある100人にも選出された。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 32: 2015 - Yeezy Season 1 -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2015</span>
+      <h3>Yeezy Season 1</h3>
+      <p>adidas との提携によるYeezy Season 1ファッションショーをニューヨークで開催。ファッション業界への本格進出。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 33: 2015 - So Help Me God (Unreleased) -->
+  <div class="timeline-item left" data-category="unreleased">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="unreleased">
+      <span class="year">2015</span>
+      <h3>So Help Me God</h3>
+      <p>「Only One」「FourFiveSeconds」「All Day」などのシングルを先行発表。Paul McCartneyとのコラボ曲を多数制作するも、アルバム本体は未発売に終わった。</p>
+      <span class="unreleased-badge">Unreleased</span>
+      <a href="unreleased.html#so-help-me-god" class="unreleased-link">詳細を見る</a>
+    </div>
+  </div>
+
+  <!-- 34: 2015 - Saint West Born -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2015</span>
+      <span class="date-detail">December 5</span>
+      <h3>Birth of Son Saint West</h3>
+      <p>カニエとキムの次男セイント・ウェストが誕生。4人の子供のうちの2人目となる。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 35: 2016 - The Life of Pablo -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2016</span>
+      <h3>The Life of Pablo</h3>
+      <p>7thアルバムリリース。Yeezy Season ファッションショーも開催。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 36: 2016 - Saint Pablo Tour -->
+  <div class="timeline-item right" data-category="tour">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="tour">
+      <span class="year">2016</span>
+      <h3>Saint Pablo Tour</h3>
+      <p>観客の上を浮遊するフローティングステージで革命的な演出。</p>
+      <span class="category-badge">Tour</span>
+    </div>
+  </div>
+
+  <!-- 37: 2016 - Paris Robbery -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2016</span>
+      <span class="date-detail">October 2</span>
+      <h3>Kim Kardashian Paris Robbery</h3>
+      <p>パリのメドウズ音楽祭でパフォーマンス中、キムがパリのホテルで武装強盗に襲われた。カニエはステージ上で「家族の緊急事態」を告げ公演を中断し妻のもとへ急行。この事件がカニエの精神状態にも大きな影響を与えた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 38: 2016 - Cruel Winter (Unreleased) -->
+  <div class="timeline-item right" data-category="unreleased">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="unreleased">
+      <span class="year">2016</span>
+      <h3>Cruel Winter</h3>
+      <p>2012年コンピアルバム「Cruel Summer」の続編としてGOOD Music名義で計画された作品。2013年から2016年にかけて断続的に告知されたが、正式発売には至らず。</p>
+      <span class="unreleased-badge">Unreleased</span>
+      <a href="unreleased.html#cruel-winter" class="unreleased-link">詳細を見る</a>
+    </div>
+  </div>
+
+  <!-- 39: 2016 - Hospitalization -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2016</span>
+      <span class="date-detail">November 21</span>
+      <h3>Psychiatric Hospitalization</h3>
+      <p>11月19日のサクラメント公演での支離滅裂な発言の後、セント・パブロ・ツアーの残り全公演がキャンセルされた。11月21日にUCLA医療センターへ精神科緊急搬送され、双極性障害の診断を受けた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 40: 2018 - Chicago West Born -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2018</span>
+      <span class="date-detail">January 15</span>
+      <h3>Birth of Daughter Chicago West</h3>
+      <p>代理母出産によりカニエとキムの第3子チカゴ・ウェストが誕生。カニエの育った街にちなんで名付けられた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 41: 2018 - TMZ Slavery -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2018</span>
+      <span class="date-detail">May 1</span>
+      <h3>"Slavery Was a Choice" Controversy (TMZ)</h3>
+      <p>TMZのインタビューで「400年も奴隷制度が続いたなら、それは選択のように聞こえる」と発言し即座に大きな批判を浴びた。この発言を受け制作中のアルバムを破棄し、わずか1ヶ月で『ye』を新たに録音し直すことになった。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 42: 2018 - ye / Kids See Ghosts -->
+  <div class="timeline-item right" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2018</span>
+      <h3>ye / Kids See Ghosts</h3>
+      <p>8thアルバム『ye』リリース。Kid Cudiとのコラボ『Kids See Ghosts』も発表。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 43: 2018 - Yandhi (Unreleased) -->
+  <div class="timeline-item left" data-category="unreleased">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="unreleased">
+      <span class="year">2018</span>
+      <h3>Yandhi</h3>
+      <p>Yeezusの精神的続編として2018年9月29日リリースを予告。SNLでのトランプ支持発言が物議を醸し直前に延期。インドで録音を試みるも未発売のまま。最も有名な幻のアルバム。</p>
+      <span class="unreleased-badge">Unreleased</span>
+      <a href="unreleased.html#yandhi" class="unreleased-link">詳細を見る</a>
+    </div>
+  </div>
+
+  <!-- 44: 2019 - Sunday Service -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2019</span>
+      <span class="date-detail">January</span>
+      <h3>Sunday Service Choir Founded</h3>
+      <p>ゴスペルグループ「サンデー・サービス・クワイア」を結成し、毎週日曜にゴスペル音楽やカニエ楽曲のゴスペルアレンジを演奏する活動を開始。キリスト教への回心を公にし、コーチェラでもイースター・サンデー・サービスを開催して話題を呼んだ。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 45: 2019 - Psalm West Born -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2019</span>
+      <span class="date-detail">May 9</span>
+      <h3>Birth of Son Psalm West</h3>
+      <p>代理母出産によりカニエとキムの第4子サーム・ウェストが誕生。4人の子供の末っ子となる。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 46: 2019 - Jesus Is King -->
+  <div class="timeline-item right" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2019</span>
+      <h3>Jesus Is King</h3>
+      <p>9thアルバムリリース。グラミー賞受賞。Sunday Serviceを開始。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 47: 2019 - Coachella -->
+  <div class="timeline-item left" data-category="tour">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="tour">
+      <span class="year">2019</span>
+      <h3>Coachella Easter Sunday Service</h3>
+      <p>2019年4月21日（イースター）、コーチェラ会場にてSunday Serviceを開催。100人超のゴスペルクワイアと共に宗教色の強い野外パフォーマンスを披露し世界中に配信された。</p>
+      <span class="category-badge">Tour / Live</span>
+    </div>
+  </div>
+
+  <!-- 48: 2020 - Presidential Campaign -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2020</span>
+      <span class="date-detail">July 4</span>
+      <h3>Announces Presidential Campaign</h3>
+      <p>アメリカ大統領選挙への立候補をTwitterで表明し「Birthday Party」という政党名で出馬。7月19日にサウスカロライナ州で初の選挙集会を開催。最終的に約6万票を獲得したが大敗に終わった。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 49: 2021 - Kim Files for Divorce -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2021</span>
+      <span class="date-detail">February 19</span>
+      <h3>Kim Kardashian Files for Divorce</h3>
+      <p>キム・カーダシアンが約7年間の結婚生活の末、「和解不可能な相違」を理由に離婚を申請。4人の子供の共同親権を求めた。離婚手続きは長期にわたり2022年11月に正式成立した。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 50: 2021 - Donda Listening Parties -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2021</span>
+      <span class="date-detail">July</span>
+      <h3>Donda Listening Parties</h3>
+      <p>アルバム『Donda』のプロモーションで、ラスベガス・アトランタ・シカゴで計4回の大規模試聴イベントを開催。アトランタ初回は42,000人の会場を完売、Apple Musicのライブストリームで世界記録330万人以上の視聴者を記録した。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 51: 2021 - Donda Album -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2021</span>
+      <h3>Donda</h3>
+      <p>10thアルバム『Donda』リリース。母の名前を冠した意欲作。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 52: 2021 - Name Change -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2021</span>
+      <span class="date-detail">October 18</span>
+      <h3>Legal Name Change to "Ye"</h3>
+      <p>ロサンゼルス郡上級裁判所で「カニエ・オマリ・ウェスト」から「Ye」への法的改名が承認された。聖書で最も多く使われる言葉「ye（あなた）」に由来すると説明。2018年から改名を希望していた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 53: 2022 - White Lives Matter -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2022</span>
+      <span class="date-detail">October 3</span>
+      <h3>"White Lives Matter" Shirt Controversy</h3>
+      <p>パリ・ファッションウィークのYeezy Season 9ショーで「White Lives Matter」と書かれたTシャツを着用し大きな論争を引き起こした。これが一連の反ユダヤ主義発言の始まりとなり、TwitterやInstagramのアカウント凍結に発展した。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 54: 2022 - Adidas Terminates -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2022</span>
+      <span class="date-detail">October 25</span>
+      <h3>Adidas Terminates Yeezy Partnership</h3>
+      <p>反ユダヤ主義的発言を受けアディダスがYeezyパートナーシップを正式終了。年間10億ドル以上の売上を誇ったコラボレーションの崩壊により、カニエのビリオネアの地位も失われた。バレンシアガ、GAPなども相次いで関係を断絶した。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 55: 2022 - Divorce Finalized -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2022</span>
+      <span class="date-detail">November 29</span>
+      <h3>Divorce from Kim Kardashian Finalized</h3>
+      <p>キム・カーダシアンとの離婚が正式に成立。4人の子供の共同親権が合意された。離婚手続き中、カニエはSNSでキムや当時の恋人ピート・デイヴィッドソンへの攻撃的な投稿を繰り返していた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 56: 2022 - InfoWars -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2022</span>
+      <span class="date-detail">December 1</span>
+      <h3>Holocaust Denial on InfoWars</h3>
+      <p>白人至上主義者ニック・フエンテスとともにアレックス・ジョーンズの番組「InfoWars」に出演しホロコーストを否定。「ヒトラーにも良い点があった」と発言し世界中から激しい非難を浴びた。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 57: 2022 - Marries Bianca -->
+  <div class="timeline-item left" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2022</span>
+      <span class="date-detail">December 20</span>
+      <h3>Marries Bianca Censori</h3>
+      <p>Yeezyの建築デザイナーとして2020年から勤務していたビアンカ・チェンソリと、カリフォルニア州パロアルトで婚姻届を提出。キムとの離婚成立からわずか1ヶ月後の再婚となった。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 58: 2024 - Vultures 1 -->
+  <div class="timeline-item right" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2024</span>
+      <h3>Vultures 1</h3>
+      <p>Ty Dolla $ignとのコラボアルバム発表。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 59: 2024 - Vultures 2 -->
+  <div class="timeline-item left" data-category="album">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="album">
+      <span class="year">2024</span>
+      <h3>Vultures 2</h3>
+      <p>『Vultures 2』リリース。</p>
+      <span class="category-badge">Album</span>
+    </div>
+  </div>
+
+  <!-- 60: 2025 - Tokyo -->
+  <div class="timeline-item right" data-category="life">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="life">
+      <span class="year">2025</span>
+      <span class="date-detail">January 19</span>
+      <h3>Moves to Tokyo, Working on "Bully" Album</h3>
+      <p>東京に移住し、東京での孤独な生活に触発されたコンセプトアルバム『Bully』の制作が報じられた。1 Oakクラブで新曲をプレビューしながらDJを行い、ドン・トリヴァーやベイビー・キームら元コラボレーターを東京に招聘して制作を進めている。</p>
+      <span class="category-badge">Life Event</span>
+    </div>
+  </div>
+
+  <!-- 61: 2026 - Ye World Tour -->
+  <div class="timeline-item left" data-category="tour">
+    <div class="timeline-dot"></div>
+    <div class="timeline-card" data-icon="tour">
+      <span class="year">2026</span>
+      <h3>Ye World Tour</h3>
+      <p>約10年ぶりの本格ソロワールドツアー。1/31 メキシコシティ（Plaza de Toros）、3/29 ニューデリー（Jawaharlal Nehru Stadium）、4/3 ロサンゼルス・SoFiスタジアム「Ye: Homecoming」、6/6 アーネム、6/11 マルセイユ、7/18 レッジョエミリア、7/30 マドリードなど世界各地を周回。</p>
+      <span class="category-badge">Tour</span>
+    </div>
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>"The Life of Pablo... and Beyond"</p>
+</footer>
+
+<script>
+(function() {
+  // Scroll down button
+  document.getElementById('scrollDown').addEventListener('click', function() {
+    document.getElementById('filterBar').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Filter functionality
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var timelineItems = document.querySelectorAll('.timeline-item');
+
+  filterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      filterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      var filter = btn.getAttribute('data-filter');
+
+      timelineItems.forEach(function(item) {
+        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+          item.style.display = '';
+          // Re-trigger animation
+          item.classList.remove('visible');
+          void item.offsetWidth;
+          if (isInViewport(item)) {
+            item.classList.add('visible');
+          }
+        } else {
+          item.style.display = 'none';
+          item.classList.remove('visible');
+        }
+      });
+    });
+  });
+
+  // Intersection Observer for scroll animations
+  function isInViewport(el) {
+    var rect = el.getBoundingClientRect();
+    return rect.top < window.innerHeight * 0.9 && rect.bottom > 0;
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -10% 0px'
+  });
+
+  timelineItems.forEach(function(item) {
+    observer.observe(item);
+  });
+
+  // Apple Music links
+  var appleMusicLinks = {
+    'The College Dropout': 'https://music.apple.com/us/album/the-college-dropout/1412872568',
+    'Late Registration': 'https://music.apple.com/us/album/late-registration/1440668749',
+    'Graduation': 'https://music.apple.com/us/album/graduation/1451901307',
+    '808s & Heartbreak': 'https://music.apple.com/us/album/808s-heartbreak/1441410287',
+    'My Beautiful Dark Twisted Fantasy': 'https://music.apple.com/us/album/my-beautiful-dark-twisted-fantasy/1440742903',
+    'Watch the Throne': 'https://music.apple.com/us/artist/kanye-west/2715720',
+    'Yeezus': 'https://music.apple.com/us/artist/kanye-west/2715720',
+    'The Life of Pablo': 'https://music.apple.com/us/artist/kanye-west/2715720',
+    'ye / Kids See Ghosts': 'https://music.apple.com/us/album/ye/1441460375',
+    'Jesus Is King': 'https://music.apple.com/us/artist/kanye-west/2715720',
+    'Donda / Name Change to \u201cYe\u201d': 'https://music.apple.com/us/album/donda-deluxe/1595496182',
+    'Vultures 1': 'https://music.apple.com/us/artist/kanye-west/2715720',
+    'Vultures 2': 'https://music.apple.com/us/artist/kanye-west/2715720'
+  };
+
+  document.querySelectorAll('.timeline-item[data-category="album"] .timeline-card').forEach(function(card) {
+    var h3 = card.querySelector('h3');
+    var title = h3 ? h3.textContent.trim() : '';
+    var link = appleMusicLinks[title];
+    if (link) {
+      var btn = document.createElement('a');
+      btn.href = link;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+      btn.className = 'apple-music-btn';
+      btn.textContent = 'Apple Music';
+      card.appendChild(btn);
+    }
+  });
+})();
+</script>
+</body>
+</html>
